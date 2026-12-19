@@ -5,7 +5,6 @@ tags:
     - 作品
 categories:
     - 展示
-    - 活动
 excerpt: "2026圣诞活动"
 author: "第九艺术社团2026级社员"
 cover: 封面.jpg
