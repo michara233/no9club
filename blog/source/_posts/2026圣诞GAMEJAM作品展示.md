@@ -7,7 +7,7 @@ categories:
     - 展示
 excerpt: "2026圣诞活动"
 author: "第九艺术社团2026级社员"
-cover: 封面.jpg
+banner: 封面.jpg
 #avatar: /images/micha.jpg
 ---
 
