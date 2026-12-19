@@ -6,7 +6,17 @@ const { version } = require("../../package.json");
 const https = require("https");
 const { ensurePrefix } = require("../utils/log-prefix");
 
+// 在线版本与 CDN 检查会请求第三方接口，失败时可能阻塞构建；默认关闭。
+const ENABLE_VERSION_CHECK = false;
+
 hexo.on("ready", async () => {
+  if (!ENABLE_VERSION_CHECK) {
+    hexo.locals.set(`cdnTestStatus_cdnjs`, 404);
+    hexo.locals.set(`cdnTestStatus_zstatic`, 404);
+    hexo.locals.set(`cdnTestStatus_npmMirror`, 404);
+    return;
+  }
+
   const timeout = 3000;
 
   async function fetchRedefineInfo() {
