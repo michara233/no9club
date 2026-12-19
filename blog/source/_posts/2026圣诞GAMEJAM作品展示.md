@@ -4,7 +4,7 @@ date: 2026-12-18 20:30:00
 tags:
     - 作品
 categories:
-    - 展示
+  - 展示
 excerpt: "2026圣诞活动"
 author: "第九艺术社团2026级社员"
 banner: 封面.jpg
