@@ -2,6 +2,7 @@ const SECRET_ALGORITHM = "AES-256-GCM";
 const SECRET_KDF = "PBKDF2-SHA256";
 const SECRET_ITERATIONS = 310000;
 const SECRET_TAG = "redefine:page:refresh";
+const composingSecretInputs = new WeakSet();
 
 function base64ToBytes(value) {
   const binary = atob(value);
@@ -91,6 +92,14 @@ async function handleSecretSubmit(event) {
 
   event.preventDefault();
 
+  const input = form.querySelector("[data-secret-input]");
+
+  // Enter is also used to pick a candidate in Chinese/Japanese/Korean IMEs.
+  // Ignore a premature submit without cancelling or disabling the input.
+  if (input && composingSecretInputs.has(input)) {
+    return;
+  }
+
   const box = form.closest("[data-secret-box]");
 
   if (!box || box.dataset.secretBusy === "true") {
@@ -100,7 +109,6 @@ async function handleSecretSubmit(event) {
   const gate = box.querySelector("[data-secret-gate]");
   const content = box.querySelector("[data-secret-content]");
   const payloadElement = box.querySelector("[data-secret-payload]");
-  const input = form.querySelector("[data-secret-input]");
   const submitButton = form.querySelector("[data-secret-submit]");
   const errorElement = box.querySelector("[data-secret-error]");
 
@@ -178,9 +186,37 @@ function handleSecretInput(event) {
   clearSecretError(box);
 }
 
+function handleSecretCompositionStart(event) {
+  const input =
+    event.target instanceof Element
+      ? event.target.closest("[data-secret-input]")
+      : null;
+
+  if (input) {
+    composingSecretInputs.add(input);
+  }
+}
+
+function handleSecretCompositionEnd(event) {
+  const input =
+    event.target instanceof Element
+      ? event.target.closest("[data-secret-input]")
+      : null;
+
+  if (input) {
+    composingSecretInputs.delete(input);
+  }
+}
+
 export function initSecretBox({ signal } = {}) {
   document.addEventListener("submit", handleSecretSubmit, { signal });
   document.addEventListener("input", handleSecretInput, { signal });
+  document.addEventListener("compositionstart", handleSecretCompositionStart, {
+    signal,
+  });
+  document.addEventListener("compositionend", handleSecretCompositionEnd, {
+    signal,
+  });
 }
 
 export default initSecretBox;

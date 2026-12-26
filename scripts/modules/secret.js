@@ -62,6 +62,8 @@ function renderSecretBox(payload) {
   // Keep "</script>" and other markup from ending the JSON script block.
   const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 
+  // Mask a regular text input instead of using type="password", because some
+  // mobile keyboards refuse to compose Chinese in password fields.
   return html`
     <div class="secret-box" data-secret-box>
       <div class="secret-box__gate" data-secret-gate>
@@ -71,7 +73,7 @@ function renderSecretBox(payload) {
         <p class="secret-box__title not-markdown">此处内容已加密</p>
         <p class="secret-box__hint not-markdown">请输入密码后查看隐藏内容</p>
         <form class="secret-box__form" data-secret-form>
-          <input class="secret-box__input" data-secret-input type="password" placeholder="输入密码" aria-label="解锁密码" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <input class="secret-box__input" data-secret-input type="text" inputmode="text" placeholder="输入密码" aria-label="解锁密码" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
           <button class="secret-box__submit" data-secret-submit type="submit">解锁</button>
         </form>
         <p class="secret-box__error not-markdown" data-secret-error role="alert" aria-live="polite"></p>
