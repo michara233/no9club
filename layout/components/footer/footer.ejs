@@ -32,7 +32,7 @@
                 </p>
             <% } %>
         </div>
-        <% if (theme.global.website_counter.enable === true) { %>
+        <% if (theme.global.website_counter.enable === true && !page.hidden) { %>
             <script <%= theme.global.single_page === true && 'data-swup-reload-script' %> src="<%= theme.global.website_counter.url ? theme.global.website_counter.url : "https://vercount.one/js" %>"></script>
             <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
                 <% if (theme.global.website_counter.site_uv) { %>

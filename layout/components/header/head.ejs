@@ -98,6 +98,10 @@
     <meta name="robots" content="<%= page.hidden ? 'noindex,nofollow' : 'index,follow' %>">
     <meta name="googlebot" content="<%= page.hidden ? 'noindex,nofollow' : 'index,follow' %>">
     <meta name="revisit-after" content="1 days">
+    <% if (page.hidden) { %>
+        <!-- 隐藏页只能靠直接输入网址访问：不把网址路径带给第三方 -->
+        <meta name="referrer" content="no-referrer">
+    <% } %>
     
     <% if (openGraphEnabled) { %>
         <% 
@@ -113,7 +117,7 @@
             twitter_image: ogImage,
         }) %>
     <% } %>
-    <% if (theme.global.google_analytics.enable) { %>
+    <% if (theme.global.google_analytics.enable && !page.hidden) { %>
         <!-- Google tag (gtag.js) -->
         <script src="https://www.googletagmanager.com/gtag/js?id=<%= theme.global.google_analytics.id %>"></script>
         <script>
