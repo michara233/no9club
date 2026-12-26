@@ -9,6 +9,7 @@ import { navbarShrink } from "./layouts/navbarShrink.js";
 import initMasonry from "./plugins/masonry.js";
 import initMermaid from "./plugins/mermaid.js";
 import initPangu from "./plugins/pangu.js";
+import initSecretBox from "./plugins/secretBox.js";
 import initTabs from "./plugins/tabs.js";
 import initTyped from "./plugins/typed.js";
 import initCopyCode from "./tools/codeBlock.js";
@@ -70,6 +71,9 @@ const initGlobalsOnce = () => {
   });
   safeRun("tabs:globals", () => {
     initTabs({ signal: appSignal });
+  });
+  safeRun("secretBox:globals", () => {
+    initSecretBox({ signal: appSignal });
   });
   safeRun("categoryList:globals", () => {
     initCategoryList({ signal: appSignal });
